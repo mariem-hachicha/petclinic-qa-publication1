@@ -1,0 +1,54 @@
+{
+  "requirement_id": "REQ-OWN-24",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-24T10:48:03+00:00",
+  "generated": 2,
+  "valid": 2,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-24-01",
+      "requirement_id": "REQ-OWN-24",
+      "title": "Modification d'un propriétaire avec un ID inexistant (9999)",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Le propriétaire avec l'ID 9999 n'existe pas",
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/owners/9999",
+        "query": {},
+        "body_json": "{\"id\":9999,\"firstName\":\"George\",\"lastName\":\"Franklin\",\"address\":\"110 W. Liberty St.\",\"city\":\"Madison\",\"telephone\":\"6085551023\"}"
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-24-02",
+      "requirement_id": "REQ-OWN-24",
+      "title": "Modification d'un propriétaire avec un autre ID inexistant (99999) par l'admin",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Le propriétaire avec l'ID 99999 n'existe pas",
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/owners/99999",
+        "query": {},
+        "body_json": "{\"id\":99999,\"firstName\":\"Betty\",\"lastName\":\"Davis\",\"address\":\"638 Clark St.\",\"city\":\"Sun Prairie\",\"telephone\":\"6085551024\"}"
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    }
+  ]
+}

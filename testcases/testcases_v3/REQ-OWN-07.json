@@ -1,0 +1,72 @@
+{
+  "requirement_id": "REQ-OWN-07",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-24T10:58:55+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-07-01",
+      "requirement_id": "REQ-OWN-07",
+      "title": "Refus d'un téléphone contenant des tirets (ex. '06-12')",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\": \"Jean\", \"lastName\": \"Dupont\", \"address\": \"10 rue de la Paix\", \"city\": \"Paris\", \"telephone\": \"06-12-34-56-78\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-07-02",
+      "requirement_id": "REQ-OWN-07",
+      "title": "Refus d'un téléphone contenant des caractères alphabétiques",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\": \"Jean\", \"lastName\": \"Dupont\", \"address\": \"10 rue de la Paix\", \"city\": \"Paris\", \"telephone\": \"061234567a\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-07-03",
+      "requirement_id": "REQ-OWN-07",
+      "title": "Refus d'un téléphone contenant le caractère '+' au début",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\": \"Jean\", \"lastName\": \"Dupont\", \"address\": \"10 rue de la Paix\", \"city\": \"Paris\", \"telephone\": \"+33612345678\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

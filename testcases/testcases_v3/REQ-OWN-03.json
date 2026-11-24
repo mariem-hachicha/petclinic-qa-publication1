@@ -1,0 +1,72 @@
+{
+  "requirement_id": "REQ-OWN-03",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-24T10:55:30+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-03-01",
+      "requirement_id": "REQ-OWN-03",
+      "title": "Création de propriétaire sans le champ lastName dans le corps de la requête",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"Jean\",\"address\":\"10 rue de la Paix\",\"city\":\"Paris\",\"telephone\":\"0123456789\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-03-02",
+      "requirement_id": "REQ-OWN-03",
+      "title": "Création de propriétaire avec le champ lastName défini à null",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"Jean\",\"lastName\":null,\"address\":\"10 rue de la Paix\",\"city\":\"Paris\",\"telephone\":\"0123456789\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-03-03",
+      "requirement_id": "REQ-OWN-03",
+      "title": "Création de propriétaire sans lastName par l'administrateur",
+      "technique": "erreur",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"Pierre\",\"address\":\"12 avenue des Fleurs\",\"city\":\"Lyon\",\"telephone\":\"0478123456\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

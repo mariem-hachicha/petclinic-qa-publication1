@@ -1,0 +1,106 @@
+[
+  {
+    "id": "TC-OWN-08-01",
+    "requirement_id": "REQ-OWN-08",
+    "title": "Création d'un propriétaire avec un téléphone valide de 5 chiffres",
+    "technique": "nominal",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"John\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Springfield\",\"telephone\":\"12345\"}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "telephone",
+          "operator": "equals",
+          "value": "12345"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-OWN-08-02",
+    "requirement_id": "REQ-OWN-08",
+    "title": "Création d'un propriétaire avec un téléphone de longueur minimale (1 chiffre)",
+    "technique": "valeur_limite",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Springfield\",\"telephone\":\"1\"}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "telephone",
+          "operator": "equals",
+          "value": "1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-OWN-08-03",
+    "requirement_id": "REQ-OWN-08",
+    "title": "Création d'un propriétaire avec un téléphone de longueur maximale (20 chiffres)",
+    "technique": "valeur_limite",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"Alice\",\"lastName\":\"Smith\",\"address\":\"456 Oak St\",\"city\":\"Springfield\",\"telephone\":\"12345678901234567890\"}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "telephone",
+          "operator": "equals",
+          "value": "12345678901234567890"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-OWN-08-04",
+    "requirement_id": "REQ-OWN-08",
+    "title": "Création d'un propriétaire avec un téléphone valide par un utilisateur admin",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"Bob\",\"lastName\":\"Taylor\",\"address\":\"789 Pine St\",\"city\":\"Springfield\",\"telephone\":\"987654321\"}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "telephone",
+          "operator": "equals",
+          "value": "987654321"
+        }
+      ]
+    }
+  }
+]

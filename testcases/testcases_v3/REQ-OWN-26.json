@@ -1,0 +1,75 @@
+{
+  "requirement_id": "REQ-OWN-26",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-24T10:50:32+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-26-01",
+      "requirement_id": "REQ-OWN-26",
+      "title": "Suppression d'un propriétaire inexistant avec ID 9999 par l'utilisateur reception",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "Le propriétaire avec l'ID 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "DELETE",
+        "path": "/api/owners/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-26-02",
+      "requirement_id": "REQ-OWN-26",
+      "title": "Suppression d'un propriétaire inexistant avec ID 9999 par l'utilisateur admin",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)",
+        "Le propriétaire avec l'ID 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "DELETE",
+        "path": "/api/owners/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-26-03",
+      "requirement_id": "REQ-OWN-26",
+      "title": "Suppression d'un propriétaire avec l'ID 0 par l'utilisateur reception",
+      "technique": "valeur_limite",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "Le propriétaire avec l'ID 0 n'existe pas"
+      ],
+      "request": {
+        "method": "DELETE",
+        "path": "/api/owners/0",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    }
+  ]
+}

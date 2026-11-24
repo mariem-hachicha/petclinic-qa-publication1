@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-AUTH-03-01",
+    "requirement_id": "REQ-AUTH-03",
+    "title": "Connexion refusée avec un identifiant utilisateur inconnu",
+    "technique": "erreur",
+    "user": null,
+    "preconditions": [
+      "Aucune authentification requise"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "query": {},
+      "body_json": "{\"username\":\"utilisateur_inconnu\",\"password\":\"motdepasse\"}"
+    },
+    "expected": {
+      "status": 401,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-AUTH-03-02",
+    "requirement_id": "REQ-AUTH-03",
+    "title": "Connexion refusée pour un identifiant inexistant avec format valide",
+    "technique": "classe_equivalence",
+    "user": null,
+    "preconditions": [
+      "Aucune authentification requise"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "query": {},
+      "body_json": "{\"username\":\"user9999\",\"password\":\"user9999\"}"
+    },
+    "expected": {
+      "status": 401,
+      "body_checks": []
+    }
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "requirement_id": "REQ-OWN-23",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-24T10:47:47+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-23-01",
+      "requirement_id": "REQ-OWN-23",
+      "title": "Modification nominale d'un propriétaire existant par un réceptionniste",
+      "technique": "nominal",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "Le propriétaire 1 existe"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/owners/1",
+        "query": {},
+        "body_json": "{\"id\":1,\"firstName\":\"George\",\"lastName\":\"Franklin\",\"address\":\"110 W. Liberty St.\",\"city\":\"Madison\",\"telephone\":\"6085551023\"}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "equals",
+            "value": 1
+          },
+          {
+            "path": "firstName",
+            "operator": "equals",
+            "value": "George"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-OWN-23-02",
+      "requirement_id": "REQ-OWN-23",
+      "title": "Modification d'un propriétaire existant par un administrateur",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)",
+        "Le propriétaire 1 existe"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/owners/1",
+        "query": {},
+        "body_json": "{\"id\":1,\"firstName\":\"George\",\"lastName\":\"Franklin\",\"address\":\"110 W. Liberty St.\",\"city\":\"Madison\",\"telephone\":\"6085551023\"}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "equals",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-OWN-23-03",
+      "requirement_id": "REQ-OWN-23",
+      "title": "Modification de l'adresse et du téléphone du propriétaire",
+      "technique": "classe_equivalence",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "Le propriétaire 1 existe"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/owners/1",
+        "query": {},
+        "body_json": "{\"id\":1,\"firstName\":\"George\",\"lastName\":\"Franklin\",\"address\":\"215 Main St.\",\"city\":\"Sun Prairie\",\"telephone\":\"6085552000\"}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "city",
+            "operator": "equals",
+            "value": "Sun Prairie"
+          },
+          {
+            "path": "telephone",
+            "operator": "equals",
+            "value": "6085552000"
+          }
+        ]
+      }
+    }
+  ]
+}

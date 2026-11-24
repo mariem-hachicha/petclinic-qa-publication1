@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TC-OWN-12-01",
+    "requirement_id": "REQ-OWN-12",
+    "title": "Refus de création d'un propriétaire avec un prénom de 31 caractères (valeur limite)",
+    "technique": "valeur_limite",
+    "user": "reception",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Springfield\",\"telephone\":\"1234567890\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-OWN-12-02",
+    "requirement_id": "REQ-OWN-12",
+    "title": "Refus de création d'un propriétaire avec un prénom de 50 caractères par la réception",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Springfield\",\"telephone\":\"1234567890\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-OWN-12-03",
+    "requirement_id": "REQ-OWN-12",
+    "title": "Refus de création d'un propriétaire avec un prénom de 31 caractères par l'administrateur",
+    "technique": "valeur_limite",
+    "user": "admin",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Springfield\",\"telephone\":\"1234567890\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]
