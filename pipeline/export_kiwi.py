@@ -20,6 +20,7 @@ import getpass
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -49,7 +50,18 @@ class KiwiClient:
     def call(self, method, *params):
         self.next_id += 1
         payload = {"jsonrpc": "2.0", "method": method, "params": list(params), "id": self.next_id}
-        response = self.session.post(self.endpoint, json=payload, timeout=30)
+        # Kiwi coupe parfois une connexion (ConnectionResetError) : on reessaie, sauf pour les
+        # ".create", car la requete a pu etre traitee avant la coupure (risque de doublon).
+        attempts = 1 if method.endswith(".create") else 4
+        for attempt in range(1, attempts + 1):
+            try:
+                response = self.session.post(self.endpoint, json=payload, timeout=30)
+                break
+            except (requests.ConnectionError, requests.Timeout):
+                if attempt == attempts:
+                    raise
+                print(f"   connexion a Kiwi coupee ({method}), nouvel essai dans {2 * attempt} s ...")
+                time.sleep(2 * attempt)
         response.raise_for_status()
         data = response.json()
         if data.get("error"):
