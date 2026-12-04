@@ -1,0 +1,65 @@
+# Pipeline QA (Sujet 12) : cas de test Gemini -> tests JUnit/REST Assured -> execution -> couverture.
+# Gemini n'est PAS appele ici : la CI utilise les cas deja generes et committes (testcases/testcases_v3),
+# ce qui rend chaque execution reproductible et ne consomme aucun quota.
+# Kiwi TCMS n'est pas joint non plus : il tourne en local (Docker) ; report_kiwi.py se lance a la main.
+name: Pipeline QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Dependances Python
+        run: pip install -r pipeline/requirements.txt
+
+      - name: 1. Controle des cas de test (schema + regles, sans appel a Gemini)
+        run: python pipeline/recheck.py testcases_v3 --strict
+
+      - name: 2. Generation des tests Java a partir des cas
+        run: python pipeline/generate_java_tests.py
+
+      - name: 3. Execution des tests + couverture JaCoCo
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test "-Dtest=REQ_*_Test,ApiSmokeTest" -Dmaven.test.failure.ignore=true \
+            -Dsurefire.exitTimeout=180 jacoco:report
+
+      - name: 4. Resume de couverture
+        if: always()
+        run: python pipeline/coverage_summary.py
+
+      - name: 5. Echecs obtenus = echecs attendus ?
+        run: python pipeline/check_results.py
+
+      - name: Rapports (Surefire + JaCoCo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+          if-no-files-found: warn

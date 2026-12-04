@@ -1,0 +1,61 @@
+# Echecs ATTENDUS des tests generes (base de reference de la CI).
+# Analyse du 2026-12-04 : 188 tests, 139 reussis, 49 echecs, identique sur deux PC (Java 17 et 21).
+# pipeline/check_results.py compare chaque execution a cette liste :
+#   - un echec qui n'est PAS ici  -> regression (ou nouveau cas a analyser) -> la CI echoue ;
+#   - un cas ici qui REUSSIT       -> l'ecart a disparu -> la CI echoue pour faire mettre la liste a jour.
+# Format : un identifiant TC-... par ligne ; le texte apres "#" est un commentaire.
+
+# --- A. Ecarts connus de PetClinic (champ ecart_connu de l'exigence) : le test est correct ---
+TC-OWN-08-01  # 500 au lieu de 201 : telephone, 10 chiffres exiges par l'entite, 1 a 20 par le contrat
+TC-OWN-08-02  # idem
+TC-OWN-08-03  # idem
+TC-OWN-08-04  # idem
+TC-OWN-16-01  # 404 au lieu de 200 : liste vide
+TC-OWN-16-02  # idem
+TC-OWN-16-03  # idem
+TC-OWN-23-01  # 204 au lieu de 200 : pas de corps
+TC-OWN-23-02  # idem
+TC-OWN-23-03  # idem
+TC-OWN-25-01  # 204 au lieu de 200 : pas de corps
+TC-OWN-25-02  # idem
+TC-OWN-25-03  # idem
+TC-PAG-04-01  # 500 au lieu de 400 : pagination invalide non validee
+TC-PAG-04-02  # idem
+TC-PAG-04-03  # idem
+TC-PAG-05-01  # idem
+TC-PAG-05-02  # idem
+TC-PAG-05-03  # idem
+TC-PAG-06-01  # idem
+TC-PAG-06-02  # idem
+TC-PAG-06-03  # idem
+TC-PET-12-01  # 204 au lieu de 200 : pas de corps
+TC-PET-12-02  # idem
+TC-PET-12-03  # idem
+TC-SPE-01-01  # 201 au lieu de 200
+TC-SPE-01-02  # idem
+TC-USR-01-01  # 201 au lieu de 200
+TC-USR-01-02  # idem
+TC-USR-01-03  # idem
+TC-USR-03-01  # 500 au lieu de 400 : IllegalArgumentException non geree
+TC-USR-03-02  # idem
+TC-USR-03-03  # idem
+TC-USR-04-02  # 201 au lieu de 200 (meme cause que USR-01)
+TC-VIS-03-01  # 201 au lieu de 404 : bug, ownerId ignore
+TC-VIS-03-02  # idem
+TC-VIS-03-03  # idem
+
+# --- B. Ecart reel de PetClinic, non documente dans l'exigence ---
+TC-USR-02-01  # 201 au lieu de 200 (meme cause que USR-01)
+TC-USR-02-02  # idem
+
+# --- C. Cas mal ecrits par Gemini (prompt v3 fige, limite mesuree) ---
+TC-VIS-04-01  # date "2023/10/15" au lieu du format ISO -> 500
+TC-VIS-04-02  # idem
+TC-VIS-07-01  # date "2023/09/15" au lieu du format ISO -> 500
+TC-VIS-07-02  # idem
+TC-PET-05-01  # champ obligatoire "type" oublie -> 400
+TC-PET-05-02  # idem
+TC-PET-07-01  # "exactement 50 ans" code en dur (1974-01-01) -> 400 aujourd'hui
+TC-PET-07-02  # idem
+TC-PAG-07-02  # champ "number" invente (le contrat dit "page")
+TC-USR-04-01  # nom "de 80 caracteres" qui en compte 81 -> 400

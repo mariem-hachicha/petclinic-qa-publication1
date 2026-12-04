@@ -2,9 +2,11 @@
 
 N'appelle PAS Gemini : ne consomme aucun quota.
 Ne modifie aucun fichier : affiche seulement le resultat.
+Avec --strict (utilise par la CI) : code de sortie 1 si au moins un cas est invalide.
 
 Usage :
   python pipeline\\recheck.py testcases_v2
+  python pipeline\\recheck.py testcases_v3 --strict
 """
 import argparse
 import json
@@ -20,6 +22,8 @@ from generate_testcases import OUT_ROOT, REQUIREMENTS_FILE, SCHEMA_FILE, check_t
 def main():
     parser = argparse.ArgumentParser(description="Reverification des cas deja generes")
     parser.add_argument("version", help="dossier dans testcases/, ex. testcases_v2")
+    parser.add_argument("--strict", action="store_true",
+                        help="code de sortie 1 si un cas est invalide (utilise par la CI)")
     args = parser.parse_args()
 
     data = load_json(REQUIREMENTS_FILE)
@@ -49,6 +53,8 @@ def main():
 
     rate = 100 * total_valid / total_generated if total_generated else 0
     print(f"\nTotal avec les regles actuelles : {total_valid}/{total_generated} cas valides ({rate:.0f} %)")
+    if args.strict and total_valid < total_generated:
+        sys.exit(f"{total_generated - total_valid} cas invalides : echec (--strict).")
 
 
 if __name__ == "__main__":

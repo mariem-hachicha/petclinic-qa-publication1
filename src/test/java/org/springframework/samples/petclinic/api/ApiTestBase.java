@@ -10,6 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.jdbc.Sql;
 
 /**
  * Base commune des tests d'API generes a partir des cas de test v3.
@@ -19,6 +20,8 @@ import org.springframework.boot.test.context.SpringBootTest;
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "petclinic.security.enable=true")
+@Sql(scripts = {"classpath:db/reset-h2.sql", "classpath:db/h2/data.sql"},
+        executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
 public abstract class ApiTestBase {
 
     /** Jetons deja obtenus, pour ne pas refaire un login a chaque test. */
