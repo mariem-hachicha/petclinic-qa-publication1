@@ -1,0 +1,80 @@
+[
+  {
+    "id": "TC-PET-14-01",
+    "requirement_id": "REQ-PET-14",
+    "title": "Obtenir la liste de tous les animaux en tant que veterinaire",
+    "technique": "nominal",
+    "user": "vet",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'vet' (ROLE_VET)",
+      "Au moins un animal existe en base de données"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/pets",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "[0].id",
+          "operator": "exists"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-14-02",
+    "requirement_id": "REQ-PET-14",
+    "title": "Obtenir la liste de tous les animaux en tant qu'administrateur",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'admin' (ROLE_ADMIN)",
+      "Au moins un animal existe en base de données"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/pets",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "[0].id",
+          "operator": "exists"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-14-03",
+    "requirement_id": "REQ-PET-14",
+    "title": "Obtenir la liste de tous les animaux en tant que receptionniste",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+      "Au moins un animal existe en base de données"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/pets",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "[0].id",
+          "operator": "exists"
+        }
+      ]
+    }
+  }
+]

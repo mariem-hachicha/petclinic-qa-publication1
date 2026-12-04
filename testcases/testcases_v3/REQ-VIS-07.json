@@ -1,0 +1,76 @@
+{
+  "requirement_id": "REQ-VIS-07",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:11:23+00:00",
+  "generated": 2,
+  "valid": 2,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-VIS-07-01",
+      "requirement_id": "REQ-VIS-07",
+      "title": "Modification nominale d'une visite existante par un vétérinaire",
+      "technique": "nominal",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite 1 existe"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/visits/1",
+        "query": {},
+        "body_json": "{\"id\": 1, \"date\": \"2023/09/15\", \"description\": \"Consultation de contrôle post-opératoire\", \"petId\": 1}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "equals",
+            "value": 1
+          },
+          {
+            "path": "description",
+            "operator": "equals",
+            "value": "Consultation de contrôle post-opératoire"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-VIS-07-02",
+      "requirement_id": "REQ-VIS-07",
+      "title": "Modification de la description d'une visite existante avec un motif court",
+      "technique": "classe_equivalence",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite 1 existe"
+      ],
+      "request": {
+        "method": "PUT",
+        "path": "/api/visits/1",
+        "query": {},
+        "body_json": "{\"id\": 1, \"date\": \"2023/09/15\", \"description\": \"Vaccination\", \"petId\": 1}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "equals",
+            "value": 1
+          },
+          {
+            "path": "description",
+            "operator": "equals",
+            "value": "Vaccination"
+          }
+        ]
+      }
+    }
+  ]
+}

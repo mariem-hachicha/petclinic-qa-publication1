@@ -1,0 +1,54 @@
+{
+  "requirement_id": "REQ-VIS-08",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:11:35+00:00",
+  "generated": 2,
+  "valid": 2,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-VIS-08-01",
+      "requirement_id": "REQ-VIS-08",
+      "title": "Refus de suppression d'une visite existante pour un vétérinaire",
+      "technique": "securite",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "DELETE",
+        "path": "/api/visits/1",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 403,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-VIS-08-02",
+      "requirement_id": "REQ-VIS-08",
+      "title": "Refus de suppression d'une visite inexistante pour un vétérinaire",
+      "technique": "securite",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite avec l'ID 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "DELETE",
+        "path": "/api/visits/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 403,
+        "body_checks": []
+      }
+    }
+  ]
+}

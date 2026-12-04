@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TC-USR-03-01",
+    "requirement_id": "REQ-USR-03",
+    "title": "Création d'un utilisateur avec une liste de rôles vide",
+    "technique": "erreur",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"user_noroles\",\"password\":\"user_noroles\",\"enabled\":true,\"roles\":[]}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-USR-03-02",
+    "requirement_id": "REQ-USR-03",
+    "title": "Création d'un utilisateur sans le champ roles",
+    "technique": "erreur",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"user_noroles\",\"password\":\"user_noroles\",\"enabled\":true}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-USR-03-03",
+    "requirement_id": "REQ-USR-03",
+    "title": "Création d'un utilisateur avec le champ roles définis à null",
+    "technique": "erreur",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"user_noroles\",\"password\":\"user_noroles\",\"enabled\":true,\"roles\":null}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]

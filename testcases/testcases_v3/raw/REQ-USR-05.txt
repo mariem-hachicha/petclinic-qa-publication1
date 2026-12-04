@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-USR-05-01",
+    "requirement_id": "REQ-USR-05",
+    "title": "Refus de création d'un utilisateur standard par une réceptionniste",
+    "technique": "securite",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"nouveau_user\",\"password\":\"password123\",\"enabled\":true}"
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-USR-05-02",
+    "requirement_id": "REQ-USR-05",
+    "title": "Refus de création d'un utilisateur administrateur par une réceptionniste",
+    "technique": "securite",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"admin_test\",\"password\":\"password123\",\"roles\":[{\"name\":\"ROLE_ADMIN\"}]}"
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  }
+]

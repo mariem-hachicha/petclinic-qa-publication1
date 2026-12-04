@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TC-OWN-10-01",
+    "requirement_id": "REQ-OWN-10",
+    "title": "Refus de la création d'un propriétaire avec un prénom contenant un chiffre à la fin (Jean2)",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"Jean2\",\"lastName\":\"Doe\",\"address\":\"123 Rue de Paris\",\"city\":\"Paris\",\"telephone\":\"0123456789\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-OWN-10-02",
+    "requirement_id": "REQ-OWN-10",
+    "title": "Refus de la création d'un propriétaire avec un prénom commençant par un chiffre (1Jean)",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"1Jean\",\"lastName\":\"Dupont\",\"address\":\"456 Avenue des Fleurs\",\"city\":\"Lyon\",\"telephone\":\"0478123456\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-OWN-10-03",
+    "requirement_id": "REQ-OWN-10",
+    "title": "Refus par un administrateur d'un prénom composé uniquement de chiffres (12345)",
+    "technique": "erreur",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners",
+      "query": {},
+      "body_json": "{\"firstName\":\"12345\",\"lastName\":\"Martin\",\"address\":\"789 Boulevard Central\",\"city\":\"Marseille\",\"telephone\":\"0491000000\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]

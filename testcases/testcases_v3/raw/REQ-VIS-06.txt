@@ -1,0 +1,65 @@
+[
+  {
+    "id": "TC-VIS-06-01",
+    "requirement_id": "REQ-VIS-06",
+    "title": "Refus de lecture d'une visite d'un autre propriétaire par l'utilisateur george",
+    "technique": "securite",
+    "user": "george",
+    "preconditions": [
+      "Authentifié en tant que 'george' (ROLE_OWNER), propriétaire 1",
+      "La visite 1 est associée à l'animal 7 (propriétaire 6)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/visits/1",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-06-02",
+    "requirement_id": "REQ-VIS-06",
+    "title": "Refus de lecture d'une visite d'un autre propriétaire par l'utilisateur betty",
+    "technique": "securite",
+    "user": "betty",
+    "preconditions": [
+      "Authentifié en tant que 'betty' (ROLE_OWNER), propriétaire 2",
+      "La visite 1 est associée à l'animal 7 (propriétaire 6)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/visits/1",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-06-03",
+    "requirement_id": "REQ-VIS-06",
+    "title": "Refus de lecture d'une autre visite d'un tiers par l'utilisateur george",
+    "technique": "securite",
+    "user": "george",
+    "preconditions": [
+      "Authentifié en tant que 'george' (ROLE_OWNER), propriétaire 1",
+      "La visite 2 est associée à un animal appartenant au propriétaire 2"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/visits/2",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "TC-VIS-02-01",
+    "requirement_id": "REQ-VIS-02",
+    "title": "Refus de création d'une visite lorsque le champ description est omis",
+    "technique": "erreur",
+    "user": "vet",
+    "preconditions": [
+      "Le propriétaire avec ID 1 existe",
+      "L'animal avec ID 1 appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets/1/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-10-15\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-02-02",
+    "requirement_id": "REQ-VIS-02",
+    "title": "Refus de création d'une visite avec le champ description valant null",
+    "technique": "erreur",
+    "user": "vet",
+    "preconditions": [
+      "Le propriétaire avec ID 1 existe",
+      "L'animal avec ID 1 appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets/1/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-10-15\",\"description\":null}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-02-03",
+    "requirement_id": "REQ-VIS-02",
+    "title": "Refus de création d'une visite avec une description vide",
+    "technique": "valeur_limite",
+    "user": "vet",
+    "preconditions": [
+      "Le propriétaire avec ID 1 existe",
+      "L'animal avec ID 1 appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets/1/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-10-15\",\"description\":\"\"}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]
