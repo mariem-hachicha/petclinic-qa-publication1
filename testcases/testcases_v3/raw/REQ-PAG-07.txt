@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TC-PAG-07-01",
+    "requirement_id": "REQ-PAG-07",
+    "title": "Obtenir la première page de la liste paginée des animaux",
+    "technique": "nominal",
+    "user": "vet",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'vet'"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/pets",
+      "query": {
+        "page": "0",
+        "size": "10"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "totalPages",
+          "operator": "exists"
+        },
+        {
+          "path": "totalElements",
+          "operator": "exists"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-07-02",
+    "requirement_id": "REQ-PAG-07",
+    "title": "Obtenir la deuxième page de la liste paginée des animaux",
+    "technique": "classe_equivalence",
+    "user": "vet",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'vet'"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/pets",
+      "query": {
+        "page": "1",
+        "size": "5"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "number",
+          "operator": "equals",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-07-03",
+    "requirement_id": "REQ-PAG-07",
+    "title": "Obtenir la liste paginée des animaux avec une taille de page minimale",
+    "technique": "valeur_limite",
+    "user": "admin",
+    "preconditions": [
+      "L'utilisateur est authentifié en tant que 'admin'"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/pets",
+      "query": {
+        "page": "0",
+        "size": "1"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "size",
+          "operator": "equals",
+          "value": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "TC-PET-07-01",
+    "requirement_id": "REQ-PET-07",
+    "title": "Ajout d'un animal avec une date de naissance d'exactement 50 ans par la réception",
+    "technique": "valeur_limite",
+    "user": "reception",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"name\":\"Senior\",\"birthDate\":\"1974-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "name",
+          "operator": "equals",
+          "value": "Senior"
+        },
+        {
+          "path": "birthDate",
+          "operator": "equals",
+          "value": "1974-01-01"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-07-02",
+    "requirement_id": "REQ-PET-07",
+    "title": "Ajout d'un animal avec une date de naissance d'exactement 50 ans par l'administrateur",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"name\":\"VieuxChat\",\"birthDate\":\"1974-01-01\",\"type\":{\"id\":2,\"name\":\"cat\"}}"
+    },
+    "expected": {
+      "status": 201,
+      "body_checks": [
+        {
+          "path": "name",
+          "operator": "equals",
+          "value": "VieuxChat"
+        },
+        {
+          "path": "birthDate",
+          "operator": "equals",
+          "value": "1974-01-01"
+        }
+      ]
+    }
+  }
+]

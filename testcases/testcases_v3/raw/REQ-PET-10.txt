@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TC-PET-10-01",
+    "requirement_id": "REQ-PET-10",
+    "title": "George (propriétaire 1) tente d'accéder à l'animal 2 appartenant au propriétaire 2",
+    "technique": "securite",
+    "user": "george",
+    "preconditions": [
+      "Authentifié en tant que 'george' (ROLE_OWNER), lié au propriétaire 1",
+      "L'animal ID 2 appartient au propriétaire 2"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/pets/2",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-10-02",
+    "requirement_id": "REQ-PET-10",
+    "title": "Betty (propriétaire 2) tente d'accéder à l'animal 1 appartenant au propriétaire 1",
+    "technique": "securite",
+    "user": "betty",
+    "preconditions": [
+      "Authentifié en tant que 'betty' (ROLE_OWNER), liée au propriétaire 2",
+      "L'animal ID 1 appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/pets/1",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  }
+]

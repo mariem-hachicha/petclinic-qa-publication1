@@ -1,0 +1,79 @@
+{
+  "requirement_id": "REQ-PAG-04",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T15:58:12+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-PAG-04-01",
+      "requirement_id": "REQ-PAG-04",
+      "title": "Refus d'une taille de page égale à 0 pour l'utilisateur vet",
+      "technique": "valeur_limite",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/owners",
+        "query": {
+          "size": "0"
+        },
+        "body_json": null
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PAG-04-02",
+      "requirement_id": "REQ-PAG-04",
+      "title": "Refus d'une taille de page égale à 0 pour l'utilisateur admin",
+      "technique": "valeur_limite",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/owners",
+        "query": {
+          "size": "0"
+        },
+        "body_json": null
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PAG-04-03",
+      "requirement_id": "REQ-PAG-04",
+      "title": "Refus d'une taille de page égale à 0 avec la page 0 explicite",
+      "technique": "erreur",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/owners",
+        "query": {
+          "page": "0",
+          "size": "0"
+        },
+        "body_json": null
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

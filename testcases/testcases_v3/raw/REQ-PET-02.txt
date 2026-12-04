@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC-PET-02-01",
+    "requirement_id": "REQ-PET-02",
+    "title": "Ajout d'un animal pour un propriétaire inexistant (ID 9999) par un réceptionniste",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Le propriétaire avec l'ID 9999 n'existe pas dans le système"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/9999/pets",
+      "query": {},
+      "body_json": "{\"name\":\"Max\",\"birthDate\":\"2022-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 404,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-02-02",
+    "requirement_id": "REQ-PET-02",
+    "title": "Ajout d'un animal pour un propriétaire inexistant (ID 999999) par un administrateur",
+    "technique": "erreur",
+    "user": "admin",
+    "preconditions": [
+      "Le propriétaire avec l'ID 999999 n'existe pas dans le système"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/999999/pets",
+      "query": {},
+      "body_json": "{\"name\":\"Felix\",\"birthDate\":\"2021-05-15\",\"type\":{\"id\":2,\"name\":\"cat\"}}"
+    },
+    "expected": {
+      "status": 404,
+      "body_checks": []
+    }
+  }
+]

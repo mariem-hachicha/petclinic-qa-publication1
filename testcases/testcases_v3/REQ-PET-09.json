@@ -1,0 +1,75 @@
+{
+  "requirement_id": "REQ-PET-09",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:01:10+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-PET-09-01",
+      "requirement_id": "REQ-PET-09",
+      "title": "Consultation d'un animal inexistant par un vétérinaire",
+      "technique": "erreur",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "L'animal avec l'identifiant 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/pets/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-09-02",
+      "requirement_id": "REQ-PET-09",
+      "title": "Consultation d'un animal inexistant par un administrateur",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Authentifié en tant que 'admin' (ROLE_ADMIN)",
+        "L'animal avec l'identifiant 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/pets/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-09-03",
+      "requirement_id": "REQ-PET-09",
+      "title": "Consultation d'un animal avec un grand identifiant inexistant par la réception",
+      "technique": "valeur_limite",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "L'animal avec l'identifiant 999999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/pets/999999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    }
+  ]
+}

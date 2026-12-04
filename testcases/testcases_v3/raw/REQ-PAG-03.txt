@@ -1,0 +1,90 @@
+[
+  {
+    "id": "TC-PAG-03-01",
+    "requirement_id": "REQ-PAG-03",
+    "title": "Page au-delà de la dernière renvoie une liste content vide (page 9999)",
+    "technique": "nominal",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)",
+      "Le nombre total de pages de propriétaires est inférieur à 9999"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "9999"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "content",
+          "operator": "equals",
+          "value": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-03-02",
+    "requirement_id": "REQ-PAG-03",
+    "title": "Page au-delà de la dernière avec taille spécifique renvoie une liste content vide",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)",
+      "Le nombre total de propriétaires est inférieur à 500"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "50",
+        "size": "10"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "content",
+          "operator": "equals",
+          "value": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-03-03",
+    "requirement_id": "REQ-PAG-03",
+    "title": "Page au-delà de la dernière demandée par la réception",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+      "Le nombre total de pages de propriétaires est inférieur à 100"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "100"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "content",
+          "operator": "equals",
+          "value": []
+        }
+      ]
+    }
+  }
+]

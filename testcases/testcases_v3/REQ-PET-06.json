@@ -1,0 +1,72 @@
+{
+  "requirement_id": "REQ-PET-06",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:00:20+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-PET-06-01",
+      "requirement_id": "REQ-PET-06",
+      "title": "Refus d'un animal avec une date de naissance de 50 ans et 1 jour (valeur limite invalide)",
+      "technique": "valeur_limite",
+      "user": "reception",
+      "preconditions": [
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\":\"Leo\",\"birthDate\":\"1974-01-01\",\"type\":{\"id\":1,\"name\":\"cat\"}}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-06-02",
+      "requirement_id": "REQ-PET-06",
+      "title": "Refus d'un animal avec une date de naissance largement supérieure à 50 ans (100 ans)",
+      "technique": "classe_equivalence",
+      "user": "reception",
+      "preconditions": [
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\":\"Max\",\"birthDate\":\"1924-01-01\",\"type\":{\"id\":2,\"name\":\"dog\"}}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-06-03",
+      "requirement_id": "REQ-PET-06",
+      "title": "Refus d'un animal avec date de naissance de plus de 50 ans soumis par un administrateur",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\":\"Felix\",\"birthDate\":\"1970-05-15\",\"type\":{\"id\":1,\"name\":\"cat\"}}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

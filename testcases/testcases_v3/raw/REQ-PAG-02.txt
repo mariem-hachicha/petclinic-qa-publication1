@@ -1,0 +1,100 @@
+[
+  {
+    "id": "TC-PAG-02-01",
+    "requirement_id": "REQ-PAG-02",
+    "title": "Obtenir la première page des propriétaires avec size=3 par un vétérinaire",
+    "technique": "nominal",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)",
+      "Au moins un propriétaire existe dans la base"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "size": "3"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "size",
+          "operator": "equals",
+          "value": 3
+        },
+        {
+          "path": "totalPages",
+          "operator": "exists"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-02-02",
+    "requirement_id": "REQ-PAG-02",
+    "title": "Obtenir la deuxième page des propriétaires avec size=3 par la réception",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+      "Au moins 4 propriétaires existent dans la base"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "1",
+        "size": "3"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "size",
+          "operator": "equals",
+          "value": 3
+        },
+        {
+          "path": "totalPages",
+          "operator": "exists"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PAG-02-03",
+    "requirement_id": "REQ-PAG-02",
+    "title": "Vérifier le calcul de totalPages avec size=3 par l'administrateur",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "size": "3"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "totalPages",
+          "operator": "exists"
+        },
+        {
+          "path": "totalElements",
+          "operator": "exists"
+        }
+      ]
+    }
+  }
+]

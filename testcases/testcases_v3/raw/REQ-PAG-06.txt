@@ -1,0 +1,68 @@
+[
+  {
+    "id": "TC-PAG-06-01",
+    "requirement_id": "REQ-PAG-06",
+    "title": "Refus de la page négative -1 avec l'utilisateur vet",
+    "technique": "valeur_limite",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "-1"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PAG-06-02",
+    "requirement_id": "REQ-PAG-06",
+    "title": "Refus d'une page très négative (-999) avec l'utilisateur vet",
+    "technique": "erreur",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "-999"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PAG-06-03",
+    "requirement_id": "REQ-PAG-06",
+    "title": "Refus de la page négative -1 avec l'utilisateur admin",
+    "technique": "valeur_limite",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "page": "-1"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]

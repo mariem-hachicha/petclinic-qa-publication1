@@ -1,0 +1,75 @@
+{
+  "requirement_id": "REQ-PET-04",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T15:59:46+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-PET-04-01",
+      "requirement_id": "REQ-PET-04",
+      "title": "Refus de création d'un animal avec une date de naissance fixée à demain",
+      "technique": "valeur_limite",
+      "user": "reception",
+      "preconditions": [
+        "L'utilisateur est authentifié en tant que 'reception'",
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\": \"Bella\", \"birthDate\": \"2099-01-01\", \"typeId\": 1}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-04-02",
+      "requirement_id": "REQ-PET-04",
+      "title": "Refus de création d'un animal avec une date de naissance lointaine dans le futur",
+      "technique": "classe_equivalence",
+      "user": "reception",
+      "preconditions": [
+        "L'utilisateur est authentifié en tant que 'reception'",
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\": \"Milo\", \"birthDate\": \"2050-06-15\", \"typeId\": 2}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-PET-04-03",
+      "requirement_id": "REQ-PET-04",
+      "title": "Refus de création d'un animal avec une date future sous le rôle administrateur",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "L'utilisateur est authentifié en tant que 'admin'",
+        "Le propriétaire avec l'ID 1 existe dans le système"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners/1/pets",
+        "query": {},
+        "body_json": "{\"name\": \"Luna\", \"birthDate\": \"2099-12-31\", \"typeId\": 1}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

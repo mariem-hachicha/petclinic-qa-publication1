@@ -1,0 +1,68 @@
+[
+  {
+    "id": "TC-PAG-05-01",
+    "requirement_id": "REQ-PAG-05",
+    "title": "Demande d'une taille de page égale à 101 (valeur limite juste au-dessus du maximum autorise)",
+    "technique": "valeur_limite",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "size": "101"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PAG-05-02",
+    "requirement_id": "REQ-PAG-05",
+    "title": "Demande d'une taille de page très élevée (size=500)",
+    "technique": "erreur",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "size": "500"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PAG-05-03",
+    "requirement_id": "REQ-PAG-05",
+    "title": "Demande d'une taille de page égale à 200 par un utilisateur admin",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/v2/owners",
+      "query": {
+        "size": "200"
+      },
+      "body_json": null
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TC-PET-03-01",
+    "requirement_id": "REQ-PET-03",
+    "title": "Ajout d'un animal sans le champ nom (champ absent)",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que 'reception'"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"birthDate\":\"2020-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-03-02",
+    "requirement_id": "REQ-PET-03",
+    "title": "Ajout d'un animal avec une chaîne de caractères vide pour le nom",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que 'reception'"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"name\":\"\",\"birthDate\":\"2020-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-03-03",
+    "requirement_id": "REQ-PET-03",
+    "title": "Ajout d'un animal avec un nom null",
+    "technique": "erreur",
+    "user": "reception",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que 'reception'"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"name\":null,\"birthDate\":\"2020-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-03-04",
+    "requirement_id": "REQ-PET-03",
+    "title": "Ajout d'un animal sans nom par un administrateur",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Le propriétaire avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que 'admin'"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets",
+      "query": {},
+      "body_json": "{\"birthDate\":\"2020-01-01\",\"type\":{\"id\":1,\"name\":\"dog\"}}"
+    },
+    "expected": {
+      "status": 400,
+      "body_checks": []
+    }
+  }
+]

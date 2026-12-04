@@ -1,0 +1,56 @@
+[
+  {
+    "id": "TC-PET-11-01",
+    "requirement_id": "REQ-PET-11",
+    "title": "Lecture de son propre animal par le propriétaire George",
+    "technique": "nominal",
+    "user": "george",
+    "preconditions": [
+      "L'utilisateur 'george' (ROLE_OWNER) est authentifié et lié au propriétaire 1",
+      "L'animal 1 appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/owners/1/pets/1",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "id",
+          "operator": "equals",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-11-02",
+    "requirement_id": "REQ-PET-11",
+    "title": "Lecture de son propre animal par le propriétaire Betty",
+    "technique": "classe_equivalence",
+    "user": "betty",
+    "preconditions": [
+      "L'utilisateur 'betty' (ROLE_OWNER) est authentifié et lié au propriétaire 2",
+      "L'animal 2 appartient au propriétaire 2"
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/owners/2/pets/2",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "id",
+          "operator": "equals",
+          "value": 2
+        }
+      ]
+    }
+  }
+]
