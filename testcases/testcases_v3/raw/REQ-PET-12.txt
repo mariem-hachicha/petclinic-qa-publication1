@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TC-PET-12-01",
+    "requirement_id": "REQ-PET-12",
+    "title": "Modification nominale d'un animal existant par le rôle réception",
+    "technique": "nominal",
+    "user": "reception",
+    "preconditions": [
+      "L'animal avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que reception"
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/pets/1",
+      "query": {},
+      "body_json": "{\"id\":1,\"name\":\"Leo\",\"birthDate\":\"2010-09-07\",\"type\":{\"id\":1,\"name\":\"cat\"},\"visits\":[]}"
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "id",
+          "operator": "equals",
+          "value": 1
+        },
+        {
+          "path": "name",
+          "operator": "equals",
+          "value": "Leo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-12-02",
+    "requirement_id": "REQ-PET-12",
+    "title": "Modification d'un animal existant par un administrateur",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "L'animal avec l'ID 1 existe dans le système",
+      "L'utilisateur est authentifié en tant que admin"
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/pets/1",
+      "query": {},
+      "body_json": "{\"id\":1,\"name\":\"Leo Updated\",\"birthDate\":\"2010-09-07\",\"type\":{\"id\":1,\"name\":\"cat\"},\"visits\":[]}"
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "id",
+          "operator": "equals",
+          "value": 1
+        },
+        {
+          "path": "name",
+          "operator": "equals",
+          "value": "Leo Updated"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-PET-12-03",
+    "requirement_id": "REQ-PET-12",
+    "title": "Modification du nom et du type d'un autre animal existant",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "L'animal avec l'ID 2 existe dans le système",
+      "L'utilisateur est authentifié en tant que reception"
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/pets/2",
+      "query": {},
+      "body_json": "{\"id\":2,\"name\":\"Basil\",\"birthDate\":\"2012-08-06\",\"type\":{\"id\":2,\"name\":\"dog\"},\"visits\":[]}"
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "id",
+          "operator": "equals",
+          "value": 2
+        },
+        {
+          "path": "name",
+          "operator": "equals",
+          "value": "Basil"
+        }
+      ]
+    }
+  }
+]

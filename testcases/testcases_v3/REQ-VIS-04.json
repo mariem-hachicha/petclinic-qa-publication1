@@ -1,0 +1,64 @@
+{
+  "requirement_id": "REQ-VIS-04",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:10:35+00:00",
+  "generated": 2,
+  "valid": 2,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-VIS-04-01",
+      "requirement_id": "REQ-VIS-04",
+      "title": "Création d'une visite avec succès par un vétérinaire",
+      "technique": "nominal",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "L'animal avec l'ID 1 existe"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/visits",
+        "query": {},
+        "body_json": "{\"date\":\"2023/10/15\",\"description\":\"Consultation de routine\",\"petId\":1}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "exists"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-VIS-04-02",
+      "requirement_id": "REQ-VIS-04",
+      "title": "Création d'une visite pour un autre animal avec motif de vaccination",
+      "technique": "classe_equivalence",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "L'animal avec l'ID 2 existe"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/visits",
+        "query": {},
+        "body_json": "{\"date\":\"2023/10/16\",\"description\":\"Vaccination annuelle\",\"petId\":2}"
+      },
+      "expected": {
+        "status": 200,
+        "body_checks": [
+          {
+            "path": "id",
+            "operator": "exists"
+          }
+        ]
+      }
+    }
+  ]
+}

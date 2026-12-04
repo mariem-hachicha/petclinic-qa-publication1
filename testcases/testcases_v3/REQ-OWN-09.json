@@ -1,0 +1,72 @@
+{
+  "requirement_id": "REQ-OWN-09",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-11-25T22:56:11+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-OWN-09-01",
+      "requirement_id": "REQ-OWN-09",
+      "title": "Refus de création d'un propriétaire avec un téléphone de 21 chiffres (valeur limite)",
+      "technique": "valeur_limite",
+      "user": "reception",
+      "preconditions": [
+        "L'utilisateur est authentifié avec le rôle ROLE_RECEPTIONIST"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"address\":\"123 Main St\",\"city\":\"Monaca\",\"telephone\":\"123456789012345678901\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-09-02",
+      "requirement_id": "REQ-OWN-09",
+      "title": "Refus de création d'un propriétaire avec un téléphone de 25 chiffres",
+      "technique": "erreur",
+      "user": "reception",
+      "preconditions": [
+        "L'utilisateur est authentifié avec le rôle ROLE_RECEPTIONIST"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"John\",\"lastName\":\"Smith\",\"address\":\"456 Oak St\",\"city\":\"Paris\",\"telephone\":\"1234567890123456789012345\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-OWN-09-03",
+      "requirement_id": "REQ-OWN-09",
+      "title": "Refus par un admin d'un propriétaire avec un téléphone de 30 chiffres",
+      "technique": "classe_equivalence",
+      "user": "admin",
+      "preconditions": [
+        "L'utilisateur est authentifié avec le rôle ROLE_ADMIN"
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/owners",
+        "query": {},
+        "body_json": "{\"firstName\":\"Alice\",\"lastName\":\"Martin\",\"address\":\"789 Pine St\",\"city\":\"Lyon\",\"telephone\":\"123456789012345678901234567890\"}"
+      },
+      "expected": {
+        "status": 400,
+        "body_checks": []
+      }
+    }
+  ]
+}

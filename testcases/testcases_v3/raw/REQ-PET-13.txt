@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TC-PET-13-01",
+    "requirement_id": "REQ-PET-13",
+    "title": "Refus de suppression d'un animal existant pour le rôle VET",
+    "technique": "securite",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)",
+      "L'animal avec l'ID 1 existe"
+    ],
+    "request": {
+      "method": "DELETE",
+      "path": "/api/pets/1",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-PET-13-02",
+    "requirement_id": "REQ-PET-13",
+    "title": "Refus de suppression d'un animal inexistant pour le rôle VET",
+    "technique": "securite",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)",
+      "L'animal avec l'ID 9999 n'existe pas"
+    ],
+    "request": {
+      "method": "DELETE",
+      "path": "/api/pets/9999",
+      "query": {},
+      "body_json": null
+    },
+    "expected": {
+      "status": 403,
+      "body_checks": []
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "requirement_id": "REQ-VIS-05",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.6-flash",
+  "prompt": "pipeline/prompts/testcases_v3.md",
+  "generated_at": "2026-12-04T16:10:54+00:00",
+  "generated": 3,
+  "valid": 3,
+  "errors": [],
+  "testcases": [
+    {
+      "id": "TC-VIS-05-01",
+      "requirement_id": "REQ-VIS-05",
+      "title": "Lecture d'une visite inexistante avec l'identifiant 9999 par un vétérinaire",
+      "technique": "erreur",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite avec l'identifiant 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/visits/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-VIS-05-02",
+      "requirement_id": "REQ-VIS-05",
+      "title": "Lecture d'une visite inexistante avec l'identifiant 9999 par la réception",
+      "technique": "classe_equivalence",
+      "user": "reception",
+      "preconditions": [
+        "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+        "La visite avec l'identifiant 9999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/visits/9999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    },
+    {
+      "id": "TC-VIS-05-03",
+      "requirement_id": "REQ-VIS-05",
+      "title": "Lecture d'une visite inexistante avec un identifiant numérique très élevé 999999",
+      "technique": "valeur_limite",
+      "user": "vet",
+      "preconditions": [
+        "Authentifié en tant que 'vet' (ROLE_VET)",
+        "La visite avec l'identifiant 999999 n'existe pas"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/visits/999999",
+        "query": {},
+        "body_json": null
+      },
+      "expected": {
+        "status": 404,
+        "body_checks": []
+      }
+    }
+  ]
+}

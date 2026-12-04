@@ -1,0 +1,68 @@
+[
+  {
+    "id": "TC-VIS-03-01",
+    "requirement_id": "REQ-VIS-03",
+    "title": "Ajout d'une visite avec un animal n'appartenant pas au propriétaire spécifié (rôle vet)",
+    "technique": "erreur",
+    "user": "vet",
+    "preconditions": [
+      "Authentifié en tant que 'vet' (ROLE_VET)",
+      "Le propriétaire 1 existe",
+      "L'animal 2 existe et appartient au propriétaire 2"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets/2/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-01-01\",\"description\":\"Contrôle annuel\"}"
+    },
+    "expected": {
+      "status": 404,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-03-02",
+    "requirement_id": "REQ-VIS-03",
+    "title": "Ajout d'une visite avec un animal n'appartenant pas au propriétaire spécifié (rôle admin)",
+    "technique": "classe_equivalence",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)",
+      "Le propriétaire 1 existe",
+      "L'animal 2 existe et appartient au propriétaire 2"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/1/pets/2/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-01-01\",\"description\":\"Vaccination\"}"
+    },
+    "expected": {
+      "status": 404,
+      "body_checks": []
+    }
+  },
+  {
+    "id": "TC-VIS-03-03",
+    "requirement_id": "REQ-VIS-03",
+    "title": "Ajout d'une visite avec une combinaison inverse propriétaire/animal non liée (rôle reception)",
+    "technique": "classe_equivalence",
+    "user": "reception",
+    "preconditions": [
+      "Authentifié en tant que 'reception' (ROLE_RECEPTIONIST)",
+      "Le propriétaire 2 existe",
+      "L'animal 1 existe et appartient au propriétaire 1"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/owners/2/pets/1/visits",
+      "query": {},
+      "body_json": "{\"date\":\"2023-05-10\",\"description\":\"Examen clinique\"}"
+    },
+    "expected": {
+      "status": 404,
+      "body_checks": []
+    }
+  }
+]

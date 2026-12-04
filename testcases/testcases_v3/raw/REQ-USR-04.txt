@@ -1,0 +1,54 @@
+[
+  {
+    "id": "TC-USR-04-01",
+    "requirement_id": "REQ-USR-04",
+    "title": "Création d'un utilisateur avec un nom d'utilisateur alphabétique de exactement 80 caractères",
+    "technique": "valeur_limite",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"user80charsabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqr\",\"password\":\"adminpass\",\"enabled\":true,\"roles\":[{\"name\":\"ROLE_OWNER\"}]}"
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "username",
+          "operator": "equals",
+          "value": "user80charsabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqr"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TC-USR-04-02",
+    "requirement_id": "REQ-USR-04",
+    "title": "Création d'un utilisateur avec un nom d'utilisateur alphanumérique de 80 caractères avec caractères spéciaux autorisés",
+    "technique": "valeur_limite",
+    "user": "admin",
+    "preconditions": [
+      "Authentifié en tant que 'admin' (ROLE_ADMIN)"
+    ],
+    "request": {
+      "method": "POST",
+      "path": "/api/users",
+      "query": {},
+      "body_json": "{\"username\":\"user_with_eighty_characters_long_username_testing_max_length_limit_80_chars_abcd\",\"password\":\"adminpass\",\"enabled\":true,\"roles\":[{\"name\":\"ROLE_VET\"}]}"
+    },
+    "expected": {
+      "status": 200,
+      "body_checks": [
+        {
+          "path": "username",
+          "operator": "equals",
+          "value": "user_with_eighty_characters_long_username_testing_max_length_limit_80_chars_abcd"
+        }
+      ]
+    }
+  }
+]
